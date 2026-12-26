@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUK FCSIT Class of 21 flyer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Merriweather:ital,wght@0,700;0,900;1,700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --royal-blue: #0b3c95;
+            --deep-navy: #04183d;
+            --sky-blue: #00a2e8;
+            --light-cyan: #8be0ff;
+            --gold: #f5b800;
+            --gold-light: #ffe680;
+            --red: #d61f1f;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Merriweather', 'Playfair Display', Georgia, serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 10%, #0e4bb8, #030f26 80%);
+            min-height: 100vh;
+            padding: 1.4rem;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .header-title {
+            font-family: 'Cinzel', 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.45rem;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            text-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            letter-spacing: 0.06em;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: 390px 1fr;
+            gap: 1.8rem;
+            max-width: 1100px;
+            width: 100%;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .app-grid { grid-template-columns: 1fr; }
+        }
+
+        .controls-card {
+            background: linear-gradient(160deg, rgba(8, 42, 108, 0.94), rgba(4, 20, 52, 0.96));
+            border: 2px solid rgba(139, 224, 255, 0.45);
+            border-radius: 1.4rem;
+            padding: 1.4rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.08) inset;
+        }
+
+        .form-group { margin-bottom: 1rem; }
+
+        .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--light-cyan);
+            margin-bottom: 0.35rem;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 0.78rem 0.95rem;
+            border-radius: 0.7rem;
+            border: 1px solid rgba(139, 224, 255, 0.42);
+            background: rgba(255, 255, 255, 0.09);
+            color: #fff;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input[type="text"]:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .file-upload-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-btn {
+            background: linear-gradient(135deg, var(--sky-blue), #0066b3);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            padding: 0.65rem 1.1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: transform 0.15s;
+            box-shadow: 0 6px 16px rgba(0, 162, 232, 0.4);
+        }
+
+        .file-upload-btn:hover { transform: scale(1.03); }
+
+        #photoInput { display: none; }
+
+        .file-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: #b7d2f7;
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .getdp-preview {
+            background: rgba(0, 0, 0, 0.38);
+            border-left: 5px solid var(--gold);
+            border-radius: 0.6rem;
+            padding: 0.75rem 0.95rem;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: #e2f0ff;
+            margin: 0.9rem 0;
+            word-break: break-word;
+        }
+
+        .getdp-preview strong {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-style: normal;
+        }
+
+        .event-info-box {
+            background: rgba(139, 224, 255, 0.08);
+            border: 1px solid rgba(139, 224, 255, 0.28);
+            border-radius: 0.7rem;
+            padding: 0.75rem 0.95rem;
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 0.79rem;
+            color: #cfe8ff;
+            margin-bottom: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .event-info-box span {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .btn-download {
+            width: 100%;
+            background: linear-gradient(135deg, #d61f1f, #ff4d4d);
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 0.95rem 1.2rem;
+            border-radius: 999px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 8px 22px rgba(214, 31, 31, 0.5);
+            transition: 0.2s;
+            letter-spacing: 0.04em;
+        }
+
+        .btn-download:hover { transform: translateY(-2px); }
+        .btn-download:disabled { opacity: 0.6; cursor: wait; }
+
+        .save-panel {
+            display: none;
+            margin-top: 1rem;
+            background: rgba(0, 0, 0, 0.58);
+            border: 2px solid var(--gold);
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .save-panel h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .save-panel p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: #d6e6ff;
+            margin-bottom: 0.7rem;
+            line-height: 1.45;
+        }
+
+        .save-panel img {
+            width: 100%;
+            border-radius: 0.6rem;
+            border: 2px solid #fff;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .save-panel .btn-save-direct {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: linear-gradient(135deg, #f5b800, #ffd633);
+            color: #04183d;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.85rem;
+            padding: 0.7rem 1.3rem;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+
+        .preview-card {
+            background: rgba(3, 14, 38, 0.85);
+            border: 2px solid rgba(139, 224, 255, 0.35);
+            border-radius: 1.6rem;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .canvas-container {
+            width: 100%;
+            max-width: 540px;
+            display: flex;
+            justify-content: center;
+            background: #020c22;
+            padding: 0.5rem;
+            border-radius: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        #flyerCanvas {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            border-radius: 0.8rem;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+            display: block;
+        }
+
+        .canvas-note {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.74rem;
+            color: #a7c4eb;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">
+        <i class="fas fa-graduation-cap"></i> BUK FCSIT Class of 21 · Reunion Get-Together
+    </div>
+
+    <div class="app-grid">
+        <div class="controls-card">
+            <div class="form-group">
+                <label for="fullName"><i class="fas fa-user"></i> Full Name (Required)</label>
+                <input type="text" id="fullName" value="Umar Musa Halliru" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-camera"></i> Upload Your Picture </label>
+                <div class="file-upload-wrapper">
+                    <label for="photoInput" class="file-upload-btn">
+                        <i class="fas fa-upload"></i> Choose Photo
+                    </label>
+                    <input type="file" id="photoInput" accept="image/*">
+                    <span class="file-name" id="fileName">No file chosen</span>
+                </div>
+            </div>
+
+            <div class="event-info-box">
+                <div><span><i class="fas fa-calendar-alt"></i> Date:</span> 29 December 2026</div>
+                <div><span><i class="fas fa-clock"></i> Time:</span> 12:00 PM Prompt</div>
+                <div><span><i class="fas fa-map-marker-alt"></i> Venue:</span> 2 Alu Avenue, Nassarawa GRA, Kano</div>
+                <div><span><i class="fas fa-star"></i> Event:</span> FCSIT Class of 21 Reunion Get-Together</div>
+            </div>
+
+            <div class="getdp-preview" id="getdpTextPreview">
+                <strong>getdp:</strong> "I will be attending <span>FCSIT Class of 21 Reunion Get-Together</span> — <span id="previewName">Umar Musa Halliru</span>"
+            </div>
+
+            <button class="btn-download" id="downloadBtn">
+                <i class="fas fa-download"></i> Download Flyer
+            </button>
+
+            <div class="save-panel" id="savePanel">
+                <h4><i class="fas fa-check-circle"></i> Flyer Exported!</h4>
+                <p>
+                    Your flyer is ready below.<br>
+                    <strong>Right-click the image → "Save image as…"</strong> or tap the gold button.
+                </p>
+                <img id="savePreviewImg" alt="Generated DP Flyer">
+                <a id="directSaveLink" class="btn-save-direct" download="buk_fcsit_class21_flyer.png">
+                    <i class="fas fa-download"></i> Save Flyer PNG
+                </a>
+            </div>
+        </div>
+
+        <div class="preview-card">
+            <div class="canvas-container">
+                <canvas id="flyerCanvas" width="1080" height="1080"></canvas>
+            </div>
+            <div class="canvas-note">
+                <i class="fas fa-calendar-alt"></i> 29 December 2026 &nbsp;·&nbsp;
+                <i class="fas fa-clock"></i> 12:00 PM &nbsp;·&nbsp;
+                <i class="fas fa-map-marker-alt"></i> 2 Alu Avenue, Nassarawa GRA, Kano
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const canvas = document.getElementById('flyerCanvas');
+            const ctx = canvas.getContext('2d');
+            const W = 1080, H = 1080;
+            canvas.width = W;
+            canvas.height = H;
+
+            const fullNameInput = document.getElementById('fullName');
+            const photoInput = document.getElementById('photoInput');
+            const fileNameSpan = document.getElementById('fileName');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const previewName = document.getElementById('previewName');
+            const savePanel = document.getElementById('savePanel');
+            const savePreviewImg = document.getElementById('savePreviewImg');
+            const directSaveLink = document.getElementById('directSaveLink');
+
+            const EVENT_VENUE_LINE1 = '2 ALU AVENUE,';
+            const EVENT_VENUE_LINE2 = 'NASSARAWA GRA, KANO';
+            const EVENT_TIME = '12:00 PM';
+            const EVENT_DATE_DAY = '29';
+            const EVENT_DATE_MONTH = 'DEC 2026';
+            const EVENT_TITLE = 'FCSIT CLASS OF 21 REUNION GET-TOGETHER';
+
+            let uploadedImage = null;
+            let logoImage = null;
+
+            const FONT_CINZEL = '"Cinzel", "Playfair Display", serif';
+            const FONT_DISPLAY = '"Playfair Display", serif';
+            const FONT_SCRIPT = '"Cormorant Garamond", serif';
+            const FONT_BODY = '"Merriweather", serif';
+            const FONT_SANS = '"Montserrat", sans-serif';
+
+            function roundRect(c, x, y, w, h, r) {
+                if (w < 2 * r) r = w / 2;
+                if (h < 2 * r) r = h / 2;
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.arcTo(x + w, y, x + w, y + h, r);
+                c.arcTo(x + w, y + h, x, y + h, r);
+                c.arcTo(x, y + h, x, y, r);
+                c.arcTo(x, y, x + w, y, r);
+                c.closePath();
+            }
+
+            // ========== BACKGROUND ==========
+            function drawBackground(c) {
+                const bg = c.createLinearGradient(0, 0, W, H);
+                bg.addColorStop(0, '#041c4d');
+                bg.addColorStop(0.32, '#0b3c95');
+                bg.addColorStop(0.65, '#0066b8');
+                bg.addColorStop(1, '#00a2e8');
+                c.fillStyle = bg;
+                c.fillRect(0, 0, W, H);
+
+                const glow = c.createRadialGradient(W * 0.55, 180, 20, W * 0.55, 420, 560);
+                glow.addColorStop(0, 'rgba(139, 224, 255, 0.42)');
+                glow.addColorStop(0.5, 'rgba(0, 162, 232, 0.16)');
+                glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                c.fillStyle = glow;
+                c.fillRect(0, 0, W, H);
+
+                c.save();
+                c.fillStyle = 'rgba(4, 24, 61, 0.35)';
+                for (let i = 0; i < 8; i++) {
+                    const bx = 40 + i * 135;
+                    const bh = 32 + (i % 3) * 14;
+                    c.fillRect(bx, 215 - bh, 110, bh);
+                    for (let p = 0; p < 4; p++) {
+                        c.fillRect(bx + 12 + p * 26, 215 - bh - 8, 8, 8);
+                    }
+                }
+                c.restore();
+
+                c.save();
+                c.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                c.shadowBlur = 30;
+                c.shadowOffsetX = -6;
+                c.shadowOffsetY = 10;
+
+                const panelGrad = c.createLinearGradient(420, 180, 1080, 880);
+                panelGrad.addColorStop(0, '#ffffff');
+                panelGrad.addColorStop(0.55, '#f2f7ff');
+                panelGrad.addColorStop(1, '#dcebff');
+                c.fillStyle = panelGrad;
+
+                c.beginPath();
+                c.moveTo(420, 210);
+                c.quadraticCurveTo(560, 165, 1080, 175);
+                c.lineTo(1080, 865);
+                c.quadraticCurveTo(760, 890, 480, 915);
+                c.quadraticCurveTo(375, 760, 420, 520);
+                c.closePath();
+                c.fill();
+                c.restore();
+
+                c.save();
+                c.beginPath();
+                c.moveTo(420, 210);
+                c.quadraticCurveTo(560, 165, 1080, 175);
+                c.lineTo(1080, 865);
+                c.quadraticCurveTo(760, 890, 480, 915);
+                c.quadraticCurveTo(375, 760, 420, 520);
+                c.closePath();
+                c.clip();
+
+                const sheen = c.createLinearGradient(450, 180, 1040, 860);
+                sheen.addColorStop(0, 'rgba(255,255,255,0.85)');
+                sheen.addColorStop(0.42, 'rgba(255,255,255,0.15)');
+                sheen.addColorStop(0.75, 'rgba(0, 162, 232, 0.08)');
+                sheen.addColorStop(1, 'rgba(11, 60, 149, 0.12)');
+                c.fillStyle = sheen;
+                c.fillRect(380, 150, 720, 800);
+
+                c.strokeStyle = 'rgba(0, 136, 232, 0.28)';
+                c.lineWidth = 3;
+                for (let i = 0; i < 5; i++) {
+                    const startY = 525 + i * 40;
+                    c.beginPath();
+                    c.moveTo(1060, startY);
+                    c.lineTo(965 - i * 12, startY);
+                    c.lineTo(925 - i * 12, startY + 20);
+                    c.lineTo(845 - i * 15, startY + 20);
+                    c.stroke();
+                    c.beginPath();
+                    c.arc(840 - i * 15, startY + 20, 5, 0, Math.PI * 2);
+                    c.fillStyle = 'rgba(0, 136, 232, 0.48)';
+                    c.fill();
+                }
+                c.restore();
+
+                c.save();
+                c.fillStyle = '#ffffff';
+                c.beginPath();
+                c.moveTo(0, H);
+                c.lineTo(0, H - 96);
+                c.quadraticCurveTo(W * 0.34, H - 158, W * 0.68, H - 78);
+                c.quadraticCurveTo(W * 0.88, H - 30, W, H - 86);
+                c.lineTo(W, H);
+                c.closePath();
+                c.fill();
+
+                c.strokeStyle = '#f5b800';
+                c.lineWidth = 8;
+                c.beginPath();
+                c.moveTo(0, H - 98);
+                c.quadraticCurveTo(W * 0.34, H - 160, W * 0.68, H - 80);
+                c.stroke();
+
+                c.fillStyle = 'rgba(0, 162, 232, 0.14)';
+                for (let i = 0; i < 14; i++) {
+                    const cx = 40 + i * 80;
+                    const cy = H - 108 - (i % 3) * 12;
+                    c.beginPath();
+                    c.arc(cx, cy, 15, Math.PI, 0);
+                    c.fill();
+                    roundRect(c, cx - 18, cy, 36, 40, 9);
+                    c.fill();
+                }
+                c.restore();
+            }
+
+            // ========== TOP BRANDING ==========
+            function drawTopBranding(c) {
+                // Left top: BAYERO UNIVERSITY, KANO
+                c.save();
+                c.textAlign = 'left';
+                c.shadowColor = 'rgba(0, 0, 0, 0.6)';
+                c.shadowBlur = 8;
+                c.fillStyle = '#ffffff';
+                c.font = `800 30px ${FONT_CINZEL}`;
+                c.fillText('BAYERO UNIVERSITY,', 46, 76);
+                c.font = `900 38px ${FONT_CINZEL}`;
+                c.fillText('KANO', 46, 120);
+
+                c.fillStyle = '#ffe680';
+                c.font = `700 20px ${FONT_BODY}`;
+                c.fillText('FACULTY OF COMPUTING', 46, 160);
+                c.restore();
+
+                // Vertical divider
+                c.save();
+                c.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+                c.lineWidth = 3;
+                c.beginPath();
+                c.moveTo(470, 36);
+                c.lineTo(470, 190);
+                c.stroke();
+                c.restore();
+
+                // Right top: FCSIT CLASS OF 21
+                c.save();
+                c.textAlign = 'left';
+                c.shadowColor = 'rgba(0, 0, 0, 0.6)';
+                c.shadowBlur = 8;
+                c.fillStyle = '#ffffff';
+                c.font = `900 46px ${FONT_CINZEL}`;
+                c.fillText('FCSIT', 500, 86);
+                c.fillStyle = '#ffe680';
+                c.font = `800 32px ${FONT_CINZEL}`;
+                c.fillText('CLASS OF 21', 500, 132);
+                c.fillStyle = '#8be0ff';
+                c.font = `700 22px ${FONT_BODY}`;
+                c.fillText('REUNION GET-TOGETHER', 500, 168);
+                c.restore();
+
+                // ===== BIG BOLD "BUK" TOP-RIGHT — WHITE BORDER, CYAN FILL, TALL LETTERS =====
+                c.save();
+                c.textAlign = 'right';
+                c.shadowColor = 'rgba(0, 0, 0, 0.65)';
+                c.shadowBlur = 12;
+                c.shadowOffsetY = 4;
+
+                // Stretch vertically (taller/longer in height)
+                c.translate(W - 40, 118);
+                c.scale(1, 1.35);
+
+                c.font = `900 88px ${FONT_CINZEL}`;
+
+                // White border/outline
+                c.lineWidth = 16;
+                c.lineJoin = 'round';
+                c.strokeStyle = '#ffffff';
+                c.strokeText('BUK', 0, 0);
+
+                // Cyan fill
+                const bukGrad = c.createLinearGradient(0, -70, 0, 10);
+                bukGrad.addColorStop(0, '#8be0ff');
+                bukGrad.addColorStop(0.5, '#00c8ff');
+                bukGrad.addColorStop(1, '#00a2e8');
+                c.fillStyle = bukGrad;
+                c.fillText('BUK', 0, 0);
+
+                c.restore();
+
+                // ===== LOGO TOP-RIGHT — NO BORDER, AS-IS =====
+                if (logoImage) {
+                    const maxSize = 130;
+                    const aspect = logoImage.width / logoImage.height;
+                    let lw, lh;
+                    if (aspect >= 1) {
+                        lw = maxSize;
+                        lh = maxSize / aspect;
+                    } else {
+                        lh = maxSize;
+                        lw = maxSize * aspect;
+                    }
+                    const lx = W - lw - 36;
+                    const ly = 150; // pushed down so it doesn't collide with BUK
+
+                    c.save();
+                    c.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                    c.shadowBlur = 14;
+                    c.shadowOffsetY = 6;
+                    c.drawImage(logoImage, lx, ly, lw, lh);
+                    c.restore();
+                }
+            }
+
+            // ========== LEFT SQUARE PHOTO FRAME + NAME ==========
+            function drawLeftPhotoFrame(c) {
+                const frameX = 42, frameY = 235, frameW = 415, frameH = 690;
+
+                c.save();
+                c.shadowColor = 'rgba(0, 0, 0, 0.55)';
+                c.shadowBlur = 26;
+                c.shadowOffsetY = 12;
+                c.shadowOffsetX = 4;
+                roundRect(c, frameX, frameY, frameW, frameH, 48);
+                const frameGrad = c.createLinearGradient(frameX, frameY, frameX + frameW, frameY + frameH);
+                frameGrad.addColorStop(0, '#00a2e8');
+                frameGrad.addColorStop(0.48, '#0b3c95');
+                frameGrad.addColorStop(1, '#04183d');
+                c.fillStyle = frameGrad;
+                c.fill();
+                c.restore();
+
+                c.save();
+                roundRect(c, frameX, frameY, frameW, frameH, 48);
+                c.lineWidth = 9;
+                c.strokeStyle = '#f5b800';
+                c.stroke();
+
+                roundRect(c, frameX + 6, frameY + 6, frameW - 12, frameH - 12, 42);
+                c.lineWidth = 3;
+                c.strokeStyle = '#ffffff';
+                c.stroke();
+                c.restore();
+
+                c.save();
+                roundRect(c, frameX + 12, frameY + 12, frameW - 24, frameH - 24, 38);
+                c.clip();
+
+                const bottomShade = c.createLinearGradient(0, frameY + frameH * 0.48, 0, frameY + frameH);
+                bottomShade.addColorStop(0, 'rgba(4, 24, 61, 0)');
+                bottomShade.addColorStop(0.65, 'rgba(4, 24, 61, 0.82)');
+                bottomShade.addColorStop(1, 'rgba(4, 24, 61, 0.98)');
+                c.fillStyle = bottomShade;
+                c.fillRect(frameX, frameY, frameW, frameH);
+
+                const targetX = frameX + 14;
+                const targetY = frameY + 14;
+                const targetW = frameW - 28;
+                const targetH = frameH - 160;
+
+                if (uploadedImage) {
+                    roundRect(c, targetX, targetY, targetW, targetH, 34);
+                    c.clip();
+
+                    const imgAspect = uploadedImage.width / uploadedImage.height;
+                    let drawW, drawH, dx, dy;
+                    if (imgAspect > targetW / targetH) {
+                        drawH = targetH;
+                        drawW = drawH * imgAspect;
+                        dx = targetX - (drawW - targetW) / 2;
+                        dy = targetY;
+                    } else {
+                        drawW = targetW;
+                        drawH = drawW / imgAspect;
+                        dx = targetX;
+                        dy = targetY - (drawH - targetH) / 2;
+                    }
+                    c.drawImage(uploadedImage, dx, dy, drawW, drawH);
+
+                    const vig = c.createRadialGradient(
+                        targetX + targetW / 2, targetY + targetH / 2, targetW * 0.25,
+                        targetX + targetW / 2, targetY + targetH / 2, targetW * 0.72
+                    );
+                    vig.addColorStop(0, 'rgba(0,0,0,0)');
+                    vig.addColorStop(1, 'rgba(4, 24, 61, 0.35)');
+                    c.fillStyle = vig;
+                    c.fillRect(targetX, targetY, targetW, targetH);
+                } else {
+                    roundRect(c, targetX, targetY, targetW, targetH, 34);
+                    c.fillStyle = 'rgba(0, 0, 0, 0.28)';
+                    c.fill();
+                    c.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+                    c.lineWidth = 3;
+                    c.setLineDash([8, 6]);
+                    c.stroke();
+                    c.setLineDash([]);
+
+                    c.fillStyle = 'rgba(255,255,255,0.9)';
+                    c.beginPath();
+                    c.arc(frameX + frameW / 2, frameY + 220, 50, 0, Math.PI * 2);
+                    c.fill();
+                    c.beginPath();
+                    c.ellipse(frameX + frameW / 2, frameY + 350, 90, 65, 0, 0, Math.PI * 2);
+                    c.fill();
+
+                    c.font = `800 20px ${FONT_SANS}`;
+                    c.fillStyle = '#04183d';
+                    c.textAlign = 'center';
+                    c.fillText('UPLOAD PHOTO', frameX + frameW / 2, frameY + 455);
+                }
+                c.restore();
+
+                const name = (fullNameInput.value.trim() || 'UMAR MUSA HALLIRU').toUpperCase();
+
+                c.save();
+                roundRect(c, frameX + 18, frameY + frameH - 146, frameW - 36, 126, 24);
+                c.fillStyle = 'rgba(4, 24, 61, 0.78)';
+                c.fill();
+                c.lineWidth = 2;
+                c.strokeStyle = 'rgba(245, 184, 0, 0.75)';
+                c.stroke();
+
+                c.textAlign = 'center';
+                c.fillStyle = '#ffffff';
+                c.shadowColor = 'rgba(0,0,0,0.85)';
+                c.shadowBlur = 8;
+
+                const words = name.split(' ');
+                if (words.length >= 3) {
+                    const firstTwo = words.slice(0, 2).join(' ');
+                    const rest = words.slice(2).join(' ');
+                    c.font = `700 26px ${FONT_CINZEL}`;
+                    c.fillStyle = '#ffe680';
+                    c.fillText(firstTwo, frameX + frameW / 2, frameY + frameH - 96);
+                    c.font = `900 38px ${FONT_CINZEL}`;
+                    c.fillStyle = '#ffffff';
+                    c.fillText(rest, frameX + frameW / 2, frameY + frameH - 48);
+                } else if (words.length === 2) {
+                    c.font = `700 26px ${FONT_CINZEL}`;
+                    c.fillStyle = '#ffe680';
+                    c.fillText(words[0], frameX + frameW / 2, frameY + frameH - 94);
+                    c.font = `900 40px ${FONT_CINZEL}`;
+                    c.fillStyle = '#ffffff';
+                    c.fillText(words[1], frameX + frameW / 2, frameY + frameH - 46);
+                } else {
+                    c.font = `900 34px ${FONT_CINZEL}`;
+                    c.fillStyle = '#ffffff';
+                    c.fillText(name, frameX + frameW / 2, frameY + frameH - 68);
+                }
+                c.restore();
+            }
+
+            // ========== ICON HELPERS ==========
+            function drawCalendarIcon(c, cx, cy, size, color) {
+                const w = size, h = size;
+                const x = cx - w / 2, y = cy - h / 2;
+                c.save();
+                c.strokeStyle = color;
+                c.fillStyle = color;
+                c.lineWidth = Math.max(3, size * 0.09);
+
+                roundRect(c, x, y + h * 0.12, w, h * 0.82, size * 0.12);
+                c.stroke();
+
+                c.beginPath();
+                c.moveTo(x, y + h * 0.34);
+                c.lineTo(x + w, y + h * 0.34);
+                c.stroke();
+
+                c.beginPath();
+                c.moveTo(x + w * 0.30, y + h * 0.04);
+                c.lineTo(x + w * 0.30, y + h * 0.22);
+                c.moveTo(x + w * 0.70, y + h * 0.04);
+                c.lineTo(x + w * 0.70, y + h * 0.22);
+                c.stroke();
+
+                c.beginPath();
+                c.arc(x + w * 0.30, y + h * 0.58, size * 0.07, 0, Math.PI * 2);
+                c.arc(x + w * 0.70, y + h * 0.58, size * 0.07, 0, Math.PI * 2);
+                c.arc(x + w * 0.30, y + h * 0.78, size * 0.07, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+            }
+
+            function drawClockIcon(c, cx, cy, size, color) {
+                c.save();
+                c.strokeStyle = color;
+                c.lineWidth = Math.max(3, size * 0.11);
+                c.beginPath();
+                c.arc(cx, cy, size * 0.46, 0, Math.PI * 2);
+                c.stroke();
+
+                c.beginPath();
+                c.moveTo(cx, cy);
+                c.lineTo(cx, cy - size * 0.30);
+                c.moveTo(cx, cy);
+                c.lineTo(cx + size * 0.24, cy + size * 0.10);
+                c.stroke();
+                c.restore();
+            }
+
+            function drawPinIcon(c, cx, cy, size, color) {
+                c.save();
+                c.fillStyle = color;
+                c.beginPath();
+                c.moveTo(cx, cy + size * 0.50);
+                c.bezierCurveTo(cx - size * 0.42, cy + size * 0.05,
+                                cx - size * 0.42, cy - size * 0.40,
+                                cx, cy - size * 0.48);
+                c.bezierCurveTo(cx + size * 0.42, cy - size * 0.40,
+                                cx + size * 0.42, cy + size * 0.05,
+                                cx, cy + size * 0.50);
+                c.closePath();
+                c.fill();
+                c.fillStyle = '#ffffff';
+                c.beginPath();
+                c.arc(cx, cy - size * 0.14, size * 0.14, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+            }
+
+            // ========== RIGHT SIDE CONTENT ==========
+            function drawRightContent(c) {
+                c.save();
+                c.textAlign = 'center';
+                c.font = `italic 700 40px ${FONT_SCRIPT}`;
+                c.fillStyle = '#0b3c95';
+                c.fillText('Faculty of Computing', 752, 262);
+                c.restore();
+
+                c.save();
+                c.textAlign = 'center';
+
+                c.fillStyle = 'rgba(0, 0, 0, 0.22)';
+                c.font = `900 90px ${FONT_CINZEL}`;
+                c.fillText('REUNION', 756, 362);
+
+                c.font = `900 90px ${FONT_CINZEL}`;
+                c.lineWidth = 16;
+                c.strokeStyle = '#f5b800';
+                c.strokeText('REUNION', 752, 354);
+
+                c.lineWidth = 6;
+                c.strokeStyle = '#ffffff';
+                c.strokeText('REUNION', 752, 354);
+
+                const reuGrad = c.createLinearGradient(0, 272, 0, 365);
+                reuGrad.addColorStop(0, '#1a6de0');
+                reuGrad.addColorStop(0.45, '#0b3c95');
+                reuGrad.addColorStop(1, '#04183d');
+                c.fillStyle = reuGrad;
+                c.fillText('REUNION', 752, 354);
+                c.restore();
+
+                c.save();
+                roundRect(c, 558, 382, 384, 46, 10);
+                const ribGrad = c.createLinearGradient(558, 382, 942, 428);
+                ribGrad.addColorStop(0, '#c98a00');
+                ribGrad.addColorStop(0.25, '#ffe066');
+                ribGrad.addColorStop(0.55, '#f5b800');
+                ribGrad.addColorStop(0.8, '#ffe680');
+                ribGrad.addColorStop(1, '#b87c00');
+                c.fillStyle = ribGrad;
+                c.fill();
+
+                c.fillStyle = '#9a6600';
+                c.beginPath();
+                c.moveTo(558, 382);
+                c.lineTo(540, 405);
+                c.lineTo(558, 428);
+                c.closePath();
+                c.fill();
+
+                c.beginPath();
+                c.moveTo(942, 382);
+                c.lineTo(960, 405);
+                c.lineTo(942, 428);
+                c.closePath();
+                c.fill();
+
+                c.textAlign = 'center';
+                c.font = `900 27px ${FONT_CINZEL}`;
+                c.fillStyle = '#04183d';
+                c.fillText('CLASS OF', 750, 414);
+                c.restore();
+
+                c.save();
+                c.textAlign = 'center';
+
+                c.fillStyle = 'rgba(0,0,0,0.25)';
+                c.font = `900 190px ${FONT_CINZEL}`;
+                c.fillText('21', 756, 608);
+
+                c.font = `900 190px ${FONT_CINZEL}`;
+                c.lineWidth = 22;
+                c.strokeStyle = '#f5b800';
+                c.strokeText('21', 750, 600);
+
+                c.lineWidth = 8;
+                c.strokeStyle = '#ffffff';
+                c.strokeText('21', 750, 600);
+
+                const numGrad = c.createLinearGradient(0, 425, 0, 610);
+                numGrad.addColorStop(0, '#33b5ff');
+                numGrad.addColorStop(0.42, '#0b3c95');
+                numGrad.addColorStop(1, '#04183d');
+                c.fillStyle = numGrad;
+                c.fillText('21', 750, 600);
+
+                c.lineWidth = 2;
+                c.strokeStyle = 'rgba(255,255,255,0.55)';
+                c.strokeText('21', 748, 597);
+                c.restore();
+
+                // graduation cap
+                c.save();
+                c.translate(898, 442);
+                c.rotate(0.22);
+                c.shadowColor = 'rgba(0,0,0,0.45)';
+                c.shadowBlur = 14;
+                c.shadowOffsetY = 8;
+                c.fillStyle = '#0f172a';
+                c.beginPath();
+                c.moveTo(-60, 0);
+                c.lineTo(0, -30);
+                c.lineTo(60, 0);
+                c.lineTo(0, 30);
+                c.closePath();
+                c.fill();
+                c.shadowColor = 'transparent';
+                c.fillStyle = '#1e293b';
+                roundRect(c, -30, 12, 60, 20, 6);
+                c.fill();
+                c.strokeStyle = '#f5b800';
+                c.lineWidth = 6;
+                c.beginPath();
+                c.moveTo(42, 4);
+                c.lineTo(54, 64);
+                c.stroke();
+                c.fillStyle = '#f5b800';
+                c.beginPath();
+                c.arc(54, 68, 8, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+
+                c.save();
+                c.shadowColor = 'rgba(0,0,0,0.25)';
+                c.shadowBlur = 10;
+                c.shadowOffsetY = 4;
+                roundRect(c, 472, 640, 548, 52, 16);
+                c.fillStyle = '#ffffff';
+                c.fill();
+                c.shadowColor = 'transparent';
+
+                c.fillStyle = '#f5b800';
+                roundRect(c, 520, 686, 450, 5, 2.5);
+                c.fill();
+
+                c.textAlign = 'center';
+                c.font = `700 24px ${FONT_BODY}`;
+                c.fillStyle = '#0b3c95';
+                c.fillText('Reconnect  •  Network  •  Celebrate', 746, 674);
+                c.restore();
+
+                // I WILL ATTEND ribbon
+                c.save();
+                c.fillStyle = '#d61f1f';
+                c.beginPath();
+                c.moveTo(484, 718);
+                c.lineTo(512, 740);
+                c.lineTo(484, 762);
+                c.closePath();
+                c.fill();
+
+                const redGrad = c.createLinearGradient(530, 712, 955, 764);
+                redGrad.addColorStop(0, '#b81414');
+                redGrad.addColorStop(0.5, '#e62222');
+                redGrad.addColorStop(1, '#b81414');
+                c.fillStyle = redGrad;
+                roundRect(c, 530, 712, 428, 54, 8);
+                c.fill();
+
+                c.lineWidth = 2.5;
+                c.strokeStyle = '#ffe680';
+                c.stroke();
+
+                c.textAlign = 'center';
+                c.font = `900 26px ${FONT_CINZEL}`;
+                c.fillStyle = '#ffffff';
+                c.fillText('I WILL ATTEND', 744, 747);
+                c.restore();
+
+                // ===== DATE / VENUE ON TOP ROW, TIME BELOW =====
+                c.save();
+
+                // ---- DATE (left) ----
+                drawCalendarIcon(c, 520, 818, 34, '#0b3c95');
+                c.textAlign = 'left';
+                c.fillStyle = '#04183d';
+                c.font = `900 44px ${FONT_CINZEL}`;
+                c.fillText(EVENT_DATE_DAY, 546, 834);
+                c.font = `800 18px ${FONT_BODY}`;
+                c.fillText(EVENT_DATE_MONTH, 546, 860);
+                c.font = `700 14px ${FONT_BODY}`;
+                c.fillStyle = '#0b3c95';
+                c.fillText('SATURDAY', 546, 880);
+
+                // divider between date and venue
+                c.strokeStyle = '#9ab8d8';
+                c.lineWidth = 2;
+                c.beginPath();
+                c.moveTo(700, 800);
+                c.lineTo(700, 888);
+                c.stroke();
+
+                // ---- VENUE (right) ----
+                drawPinIcon(c, 734, 822, 34, '#0b3c95');
+                c.textAlign = 'left';
+                c.fillStyle = '#04183d';
+                c.font = `800 20px ${FONT_BODY}`;
+                c.fillText(EVENT_VENUE_LINE1, 762, 838);
+                c.fillText(EVENT_VENUE_LINE2, 762, 866);
+
+                // horizontal divider before time row
+                c.strokeStyle = '#9ab8d8';
+                c.lineWidth = 2;
+                c.beginPath();
+                c.moveTo(484, 902);
+                c.lineTo(1000, 902);
+                c.stroke();
+
+                // ---- TIME (below, centered) ----
+                drawClockIcon(c, 610, 936, 34, '#0b3c95');
+                c.textAlign = 'left';
+                c.fillStyle = '#04183d';
+                c.font = `900 32px ${FONT_CINZEL}`;
+                c.fillText(EVENT_TIME, 638, 944);
+                c.font = `900 20px ${FONT_BODY}`;
+                c.fillStyle = '#0b3c95';
+                c.fillText('PROMPT', 800, 944);
+
+                c.restore();
+            }
+
+// ========== FOOTER ==========
+function drawFooter(c) {
+    c.save();
+    c.textAlign = 'center';
+
+    // Big bold "Together Again..." (RED)
+    c.font = `900 62px ${FONT_SCRIPT}`;
+    c.fillStyle = '#d61f1f';
+    c.shadowColor = 'rgba(0, 0, 0, 0.5)';
+    c.shadowBlur = 8;
+    c.shadowOffsetY = 4;
+    c.fillText('Together Again...', W / 2 + 10, H - 82);
+
+    // Big bold "Stronger Than Ever!" in blue-black
+    c.font = `100 62px ${FONT_SCRIPT}`;
+    c.fillStyle = '#04183d';
+    c.shadowColor = 'rgba(0, 0, 0, 0.4)';
+    c.shadowBlur = 6;
+    c.shadowOffsetY = 3;
+    c.fillText('Stronger Than Ever!', W / 2 + 80, H - 30);
+
+    c.shadowColor = 'transparent';
+    c.font = `700 19px ${FONT_CINZEL}`;
+    c.fillStyle = '#000000';
+    c.fillText(EVENT_TITLE + ' · BAYERO UNIVERSITY KANO', W / 2, H + 20);
+    c.restore();
+}
+            // ========== RENDER ==========
+            function renderCanvas() {
+                ctx.clearRect(0, 0, W, H);
+                drawBackground(ctx);
+                drawTopBranding(ctx);
+                drawLeftPhotoFrame(ctx);
+                drawRightContent(ctx);
+                drawFooter(ctx);
+            }
+
+            function updatePreviewText() {
+                const name = fullNameInput.value.trim() || 'Umar Musa Halliru';
+                previewName.textContent = name;
+            }
+
+            // ========== EXPORT (robust, works even with local logo) ==========
+            function exportFlyer() {
+                downloadBtn.disabled = true;
+                const originalHTML = downloadBtn.innerHTML;
+                downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Exporting...';
+
+                const name = fullNameInput.value.trim() || 'Umar Musa Halliru';
+                const safeName = name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+                const filename = `buk_fcsit_class21_${safeName}.png`;
+
+                Promise.all([
+                    document.fonts.load('900 90px "Cinzel"'),
+                    document.fonts.load('800 44px "Cinzel"'),
+                    document.fonts.load('700 20px "Cinzel"'),
+                    document.fonts.load('900 190px "Cinzel"'),
+                    document.fonts.load('900 88px "Cinzel"'),
+                    document.fonts.load('900 90px "Playfair Display"'),
+                    document.fonts.load('700 40px "Cormorant Garamond"'),
+                    document.fonts.load('italic 700 40px "Cormorant Garamond"'),
+                    document.fonts.load('900 62px "Cormorant Garamond"'),
+                    document.fonts.load('italic 900 62px "Cormorant Garamond"'),
+                    document.fonts.load('700 24px "Merriweather"'),
+                    document.fonts.load('700 14px "Merriweather"'),
+                    document.fonts.load('800 20px "Montserrat"')
+                ]).catch(() => {}).finally(() => {
+                    renderCanvas();
+
+                    canvas.toBlob((blob) => {
+                        if (!blob) {
+                            console.error('toBlob failed');
+                            downloadBtn.disabled = false;
+                            downloadBtn.innerHTML = originalHTML;
+                            return;
+                        }
+
+                        const blobUrl = URL.createObjectURL(blob);
+
+                        // Preview panel
+                        savePreviewImg.style.display = 'block';
+                        directSaveLink.style.display = 'inline-flex';
+                        savePreviewImg.src = blobUrl;
+                        directSaveLink.href = blobUrl;
+                        directSaveLink.download = filename;
+                        savePanel.style.display = 'block';
+
+                        // Auto-download via anchor
+                        try {
+                            const link = document.createElement('a');
+                            link.href = blobUrl;
+                            link.download = filename;
+                            link.style.display = 'none';
+                            document.body.appendChild(link);
+                            link.click();
+                            setTimeout(() => {
+                                document.body.removeChild(link);
+                                URL.revokeObjectURL(blobUrl);
+                            }, 1000);
+                        } catch (e) {
+                            console.warn('Auto-download failed, use the gold button:', e);
+                        }
+
+                        downloadBtn.disabled = false;
+                        downloadBtn.innerHTML = originalHTML;
+                    }, 'image/png');
+                });
+            }
+
+            // ========== LISTENERS ==========
+            fullNameInput.addEventListener('input', () => {
+                updatePreviewText();
+                renderCanvas();
+            });
+
+            photoInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) {
+                    fileNameSpan.textContent = 'No file chosen';
+                    return;
+                }
+                fileNameSpan.textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        uploadedImage = img;
+                        renderCanvas();
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            downloadBtn.addEventListener('click', exportFlyer);
+
+            // ========== LOAD LOGO WITHOUT TAINTING CANVAS ==========
+            fetch('buk.png')
+                .then(res => {
+                    if (!res.ok) throw new Error('logo fetch failed');
+                    return res.blob();
+                })
+                .then(blob => new Promise((resolve, reject) => {
+                    const url = URL.createObjectURL(blob);
+                    const img = new Image();
+                    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+                    img.onerror = reject;
+                    img.src = url;
+                }))
+                .then(img => {
+                    logoImage = img;
+                    renderCanvas();
+                })
+                .catch(() => {
+                    console.warn('buk.png could not be loaded for canvas (will render without logo).');
+                });
+
+            const fontsToLoad = [
+                '900 90px "Cinzel"',
+                '800 44px "Cinzel"',
+                '700 20px "Cinzel"',
+                '900 190px "Cinzel"',
+                '900 88px "Cinzel"',
+                '900 90px "Playfair Display"',
+                '700 40px "Cormorant Garamond"',
+                'italic 700 40px "Cormorant Garamond"',
+                '900 62px "Cormorant Garamond"',
+                'italic 900 62px "Cormorant Garamond"',
+                '700 24px "Merriweather"',
+                '700 14px "Merriweather"',
+                '800 20px "Montserrat"'
+            ];
+
+            Promise.all(fontsToLoad.map(f => document.fonts.load(f)))
+                .catch(() => {})
+                .finally(() => {
+                    updatePreviewText();
+                    renderCanvas();
+                    setTimeout(renderCanvas, 400);
+                });
+        })();
+    </script>
+</body>
+</html>
